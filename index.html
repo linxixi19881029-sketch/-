@@ -1,173 +1,176 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Obiettivo B2 - 意大利语备考控制台</title>
-    <style>
-        :root {
-            --bg-page: #f5f5f0;      /* 截图同款高级米灰底色 */
-            --bg-card: #ffffff;
-            --primary: #1b4332;      /* 深森绿主色调 */
-            --primary-light: #e8f0ec;
-            --accent: #c1121f;       /* 错题/重点红 */
-            --text-dark: #1c1917;
-            --text-muted: #78716c;
-            --border: #e7e5e4;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg-page); color: var(--text-dark); line-height: 1.6; max-width: 760px; margin: 0 auto; padding-bottom: 60px; }
-
-        /* 顶部导航栏 */
-        .top-bar { background: var(--bg-card); padding: 16px 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-        .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-        .logo-box { background: var(--primary); color: white; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
-        .level-pill { background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-
-        /* 横向滚动标签栏 */
-        .nav-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
-        .nav-tabs::-webkit-scrollbar { display: none; }
-        .nav-tab { padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: 0.2s; border: none; background: transparent; font-weight: 500; }
-        .nav-tab.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
-
-        /* 主内容区 */
-        .container { padding: 24px 20px; }
-        .section-header { margin-bottom: 20px; }
-        .section-tag { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; display: block; }
-        .section-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-        .section-desc { font-size: 0.92rem; color: var(--text-muted); }
-
-        /* 卡片样式 */
-        .card { background: var(--bg-card); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
-        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-
-        /* 小测题目样式 */
-        .quiz-item { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--border); }
-        .quiz-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .quiz-q { font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: var(--text-dark); }
-        .quiz-options { display: flex; flex-direction: column; gap: 8px; }
-        .option-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: 0.15s; font-size: 0.95rem; }
-        .option-label:hover { background: #fafaf9; }
-        .option-label input[type="radio"] { accent-color: var(--primary); width: 16px; height: 16px; }
-        
-        /* 判分状态 */
-        .option-label.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; font-weight: 600; }
-        .option-label.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
-        .explanation { margin-top: 10px; padding: 10px 12px; background: #f8fafc; border-left: 3px solid var(--primary); border-radius: 6px; font-size: 0.88rem; color: #334155; display: none; }
-
-        /* 按钮样式 */
-        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; }
-        .btn-primary:hover { opacity: 0.92; }
-        .btn-outline { background: white; color: var(--text-dark); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
-
-        /* 任务清单 (今日训练/学习计划) */
-        .task-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-        .task-item:last-child { border-bottom: none; }
-        .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
-        .task-done { text-decoration: line-through; color: var(--text-muted); }
-
-        /* 语料笔记本样式 */
-        .input-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        input[type="text"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; outline: none; }
-        .note-card { padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: #fafaf9; }
-        .note-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 4px; }
-        .speak-btn { background: var(--primary-light); color: var(--primary); border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; }
-
-        /* 页面切换隐藏 */
-        .tab-view { display: none; }
-        .tab-view.active { display: block; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obiettivo B2 - 备考控制台</title>
+<style>
+:root { --bg:#f5f5f0; --card:#fff; --pri:#1b4332; --pri-l:#e8f0ec; --txt:#1c1917; --mut:#78716c; --bdr:#e7e5e4; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,sans-serif; }
+body { background:var(--bg); color:var(--txt); line-height:1.5; max-width:720px; margin:0 auto; padding-bottom:50px; }
+.top { background:var(--card); padding:14px 16px 0; border-bottom:1px solid var(--bdr); position:sticky; top:0; z-index:10; }
+.brand { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-weight:700; }
+.pill { background:var(--pri-l); color:var(--pri); padding:3px 10px; border-radius:20px; font-size:0.8rem; }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; }
+.tab { padding:6px 12px; border-radius:8px; font-size:0.88rem; color:var(--mut); border:none; background:none; white-space:nowrap; font-weight:600; cursor:pointer; }
+.tab.active { background:var(--pri-l); color:var(--pri); }
+.box { padding:18px 16px; }
+.card { background:var(--card); border-radius:14px; padding:18px; margin-bottom:14px; border:1px solid var(--bdr); }
+h1 { font-size:1.4rem; margin-bottom:4px; }
+.desc { font-size:0.88rem; color:var(--mut); margin-bottom:16px; }
+.q-item { margin-bottom:18px; padding-bottom:14px; border-bottom:1px dashed var(--bdr); }
+.q-txt { font-weight:700; margin-bottom:10px; font-size:0.96rem; }
+.opt { display:flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--bdr); border-radius:8px; margin-bottom:6px; font-size:0.92rem; cursor:pointer; }
+.opt.ok { background:#dcfce7; border-color:#22c55e; color:#14532d; font-weight:600; }
+.opt.no { background:#fee2e2; border-color:#ef4444; color:#7f1d1d; }
+.exp { margin-top:8px; padding:8px 10px; background:#f8fafc; border-left:3px solid var(--pri); font-size:0.85rem; display:none; }
+.btn { background:var(--pri); color:#fff; border:none; padding:11px 16px; border-radius:10px; font-size:0.92rem; font-weight:600; width:100%; cursor:pointer; }
+.btn-s { background:#fff; color:var(--txt); border:1px solid var(--bdr); padding:8px 12px; border-radius:8px; font-size:0.85rem; cursor:pointer; }
+input[type="text"], textarea { width:100%; padding:10px; border:1px solid var(--bdr); border-radius:8px; font-size:0.92rem; margin-bottom:8px; }
+.view { display:none; }
+.view.active { display:block; }
+.task { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--bdr); }
+.done { text-decoration:line-through; color:var(--mut); }
+.note { padding:12px; border:1px solid var(--bdr); border-radius:10px; margin-bottom:8px; background:#fafaf9; }
+</style>
 </head>
 <body>
+<div class="top">
+  <div class="brand"><span>🇮🇹 Quaderno B2</span><span class="pill">B1 → B2 冲刺</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="go('quiz',this)">每周小测</button>
+    <button class="tab" onclick="go('today',this)">今日训练</button>
+    <button class="tab" onclick="go('notes',this)">B2语料库</button>
+    <button class="tab" onclick="go('imp',this)">导入新题</button>
+  </div>
+</div>
 
-    <!-- 顶部栏 -->
-    <div class="top-bar">
-        <div class="brand-row">
-            <div class="brand">
-                <div class="logo-box">IT</div>
-                <span>Quaderno B2</span>
-            </div>
-            <span class="level-pill">B1 → B2 冲刺</span>
-        </div>
-        <div class="nav-tabs">
-            <button class="nav-tab active" onclick="switchTab('quiz', this)">每周小测与复盘</button>
-            <button class="nav-tab" onclick="switchTab('today', this)">今日训练</button>
-            <button class="nav-tab" onclick="switchTab('notes', this)">B2 语料库</button>
-            <button class="nav-tab" onclick="switchTab('plan', this)">备考计划</button>
-            <button class="nav-tab" onclick="switchTab('import', this)">导入新题库</button>
-        </div>
+<div class="box">
+  <div id="v-quiz" class="view active">
+    <h1>每周小测与复盘</h1>
+    <p class="desc">检查 B2 核心语法（虚拟式、代词组合、条件句）。</p>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px;">
+        <span>本周语法小测</span><span id="score" style="color:var(--pri);"></span>
+      </div>
+      <div id="qList"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn" onclick="checkQuiz()">提交查看解析</button>
+        <button class="btn-s" onclick="renderQuiz()">重做</button>
+      </div>
     </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px;">📌 本周复盘笔记</div>
+      <textarea id="rev" rows="3" placeholder="记录本周语法盲区或口语卡壳表达..." oninput="localStorage.setItem('b2_rev',this.value)"></textarea>
+    </div>
+  </div>
 
-    <div class="container">
-        <!-- 视图 1：每周小测与复盘 (默认展示，还原截图核心体验) -->
-        <div id="view-quiz" class="tab-view active">
-            <div class="section-header">
-                <span class="section-tag">每周复盘</span>
-                <h1 class="section-title">每周小测与复盘</h1>
-                <p class="section-desc">用小测检查 B2 核心语法（虚拟式、代词组合、条件式），定位本周薄弱项。</p>
-            </div>
+  <div id="v-today" class="view">
+    <h1>今日训练清单</h1>
+    <p class="desc">每天高浓度输入与输出，稳步推进 B2。</p>
+    <div class="card" id="tList"></div>
+    <div class="card">
+      <input type="text" id="tIn" placeholder="添加新任务（例：精听 Rai 新闻 10 分钟）">
+      <button class="btn" onclick="addTask()">添加任务</button>
+    </div>
+  </div>
 
-            <div class="card">
-                <div class="card-title">
-                    <span id="quizTitle">本周语法小测 · B2 核心专项</span>
-                    <span id="scoreBadge" style="font-size:0.85rem; color:var(--primary);"></span>
-                </div>
-                <div id="quizContainer"></div>
-                <div style="margin-top: 20px; display: flex; gap: 10px;">
-                    <button class="btn-primary" onclick="submitQuiz()">提交小测并查看解析</button>
-                    <button class="btn-outline" onclick="resetQuiz()">重做</button>
-                </div>
-            </div>
+  <div id="v-notes" class="view">
+    <h1>B2 高级语料库</h1>
+    <p class="desc">积累地道习语与搭配，点击小喇叭听发音。</p>
+    <div class="card">
+      <input type="text" id="nIt" placeholder="意大利语词组/句型 (例: Pur di + infinito)">
+      <input type="text" id="nZh" placeholder="中文释义 & 语法说明">
+      <input type="text" id="nEx" placeholder="例句 (可选)">
+      <button class="btn" onclick="addNote()">保存到语料库</button>
+    </div>
+    <div id="nList"></div>
+  </div>
 
-            <!-- 复盘定位卡片 -->
-            <div class="card">
-                <div class="card-title">📌 本周输出复盘 & 下周优先项</div>
-                <textarea id="weeklyReviewInput" rows="3" placeholder="记录本周口语/写作中卡壳的表达，或小测暴露出的语法盲区（例如：虚拟式过去时与未完成时的配合）..." oninput="saveReview()"></textarea>
-            </div>
-        </div>
+  <div id="v-imp" class="view">
+    <h1>导入新每周小测</h1>
+    <p class="desc">把 AI 生成的新题库代码粘贴到下方即可更新题目。</p>
+    <div class="card">
+      <textarea id="impIn" rows="5" placeholder="粘贴 JSON 题库代码..."></textarea>
+      <button class="btn" onclick="impQuiz()">更新小测题目</button>
+    </div>
+  </div>
+</div>
 
-        <!-- 视图 2：今日训练 -->
-        <div id="view-today" class="tab-view">
-            <div class="section-header">
-                <span class="section-tag">每日打卡</span>
-                <h1 class="section-title">今日 B2 训练清单</h1>
-                <p class="section-desc">每天保持 45 分钟高浓度输入与输出，稳步推进 CILS / CELI B2 备考。</p>
-            </div>
-            <div class="card" id="taskListContainer"></div>
-            <div class="card">
-                <div style="display:flex; gap:8px;">
-                    <input type="text" id="newTaskInput" placeholder="添加今日自定义任务（例：精听 Rai Radio 1 新闻 10 分钟）">
-                    <button class="btn-primary" style="width:auto; white-space:nowrap;" onclick="addTask()">添加</button>
-                </div>
-            </div>
-        </div>
+<script>
+let qData = JSON.parse(localStorage.getItem('b2_q')) || [
+  { q:"1. Se domani ____ tempo, ti chiamerei per un caffè.", opts:["avessi","avrei","ho"], ans:0, exp:"第二类假设句：Se + 虚拟式未完成时 (avessi)，主句用条件式现在时 (chiamerei)。" },
+  { q:"2. Ho parlato con Marco e ____ ho chiesto una conferma.", opts:["gli","lo","ne"], ans:0, exp:"chiedere a qualcuno 需用间接宾语代词，Marco 为阳性单数，用 gli。" },
+  { q:"3. Quanti biglietti hai preso? ____ ho presi tre.", opts:["Ci","Ne","Li"], ans:1, exp:"表示数量的一部分用 Ne，且过去分词需与 biglietti 保持阳性复数一致 (presi)。" },
+  { q:"4. Nonostante ____ stanca, Giulia è venuta alla festa.", opts:["era","fosse","sia"], ans:1, exp:"Nonostante 后接虚拟式；主句为过去时，同时发生用虚拟式未完成时 (fosse)。" }
+];
+let tasks = JSON.parse(localStorage.getItem('b2_t')) || [
+  { txt:"完成本周 B2 语法小测并订正错题", ok:false },
+  { txt:"精读 1 篇意大利新闻并摘录 5 个地道搭配", ok:false }
+];
+let notes = JSON.parse(localStorage.getItem('b2_n')) || [
+  { it:"Dare per scontato", zh:"把……视为理所当然", ex:"Non bisogna dare per scontato l'aiuto degli amici." }
+];
 
-        <!-- 视图 3：B2 语料库 (保留之前的发音与生词本功能) -->
-        <div id="view-notes" class="tab-view">
-            <div class="section-header">
-                <span class="section-tag">词汇与句型</span>
-                <h1 class="section-title">B2 高级语料库</h1>
-                <p class="section-desc">积累地道习语、动词介词搭配与高级连接词，点击小喇叭听纯正发音。</p>
-            </div>
-            <div class="card">
-                <div class="input-row">
-                    <input type="text" id="noteIt" placeholder="意大利语词组/句型 (例: Nonostante ciò / Pur di + infinito)">
-                    <input type="text" id="noteZh" placeholder="中文释义 & 语法说明">
-                    <input type="text" id="noteEx" placeholder="地道例句 (可选)">
-                    <button class="btn-primary" onclick="addNote()">保存到语料库</button>
-                </div>
-            </div>
-            <div id="notesListContainer"></div>
-        </div>
-
-        <!-- 视图 4：备考计划 -->
-        <div id="view-plan" class="tab-view">
-            <div class="section-header">
-                <span class="section-tag">阶段路线</span>
-                <h1 class="section-title">B1 → B2 备考核心模块</h1>
-                <p class="section-desc">对照 B2 考纲逐一击破核心语法与四项能力。</p>
-            </div>
-            <div class="card">
-                <div class="card-title">🎯 语法四大攻坚战</div>
-                <p style="font-size:0.92rem; color:#44403c; line-height:1.8;">
+function go(id, el) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  el.classList.add('active');
+}
+function renderQuiz() {
+  document.getElementById('score').innerText = '';
+  document.getElementById('qList').innerHTML = qData.map((item,i)=>`
+    <div class="q-item">
+      <div class="q-txt">${item.q}</div>
+      ${item.opts.map((o,j)=>`<label class="opt" id="o-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join('')}
+      <div class="exp" id="e-${i}">💡 ${item.exp}</div>
+    </div>`).join('');
+}
+function checkQuiz() {
+  let s = 0;
+  qData.forEach((item,i)=>{
+    document.getElementById(`e-${i}`).style.display='block';
+    item.opts.forEach((_,j)=>document.getElementById(`o-${i}-${j}`).classList.remove('ok','no'));
+    document.getElementById(`o-${i}-${item.ans}`).classList.add('ok');
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel) {
+      if(+sel.value === item.ans) s++;
+      else document.getElementById(`o-${i}-${sel.value}`).classList.add('no');
+    }
+  });
+  document.getElementById('score').innerText = `得分：${s}/${qData.length}`;
+}
+function impQuiz() {
+  try {
+    const arr = JSON.parse(document.getElementById('impIn').value);
+    if(Array.isArray(arr)) { qData=arr; localStorage.setItem('b2_q',JSON.stringify(qData)); renderQuiz(); alert('更新成功！'); go('quiz',document.querySelector('.tab')); }
+  } catch(e) { alert('格式有误，请重新复制'); }
+}
+function renderTasks() {
+  document.getElementById('tList').innerHTML = tasks.map((t,i)=>`
+    <div class="task"><input type="checkbox" ${t.ok?'checked':''} onchange="tasks[${i}].ok=!tasks[${i}].ok;localStorage.setItem('b2_t',JSON.stringify(tasks));renderTasks()">
+    <span class="${t.ok?'done':''}" style="flex:1">${t.txt}</span>
+    <button onclick="tasks.splice(${i},1);localStorage.setItem('b2_t',JSON.stringify(tasks));renderTasks()" style="border:none;background:none;color:#999;">✕</button></div>`).join('');
+}
+function addTask() {
+  const v = document.getElementById('tIn').value.trim();
+  if(v) { tasks.push({txt:v,ok:false}); localStorage.setItem('b2_t',JSON.stringify(tasks)); document.getElementById('tIn').value=''; renderTasks(); }
+}
+function speak(t) { window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='it-IT'; u.rate=0.92; window.speechSynthesis.speak(u); }
+function renderNotes() {
+  document.getElementById('nList').innerHTML = notes.map((n,i)=>`
+    <div class="note"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>${n.it}</span>
+    <div><button onclick="speak('${n.it.replace(/'/g,"\\'")}')" style="border:none;background:var(--pri-l);border-radius:50%;width:26px;height:26px;">🔊</button>
+    <button onclick="notes.splice(${i},1);localStorage.setItem('b2_n',JSON.stringify(notes));renderNotes()" style="border:none;background:none;color:#999;margin-left:6px;">删</button></div></div>
+    <div style="font-size:0.9rem;margin:4px 0;">${n.zh}</div><div style="font-size:0.84rem;color:var(--mut);">${n.ex||''}</div></div>`).join('');
+}
+function addNote() {
+  const it=document.getElementById('nIt').value.trim(), zh=document.getElementById('nZh').value.trim(), ex=document.getElementById('nEx').value.trim();
+  if(it&&zh) { notes.unshift({it,zh,ex}); localStorage.setItem('b2_n',JSON.stringify(notes)); document.getElementById('nIt').value=''; document.getElementById('nZh').value=''; document.getElementById('nEx').value=''; renderNotes(); }
+}
+document.getElementById('rev').value = localStorage.getItem('b2_rev')||'';
+renderQuiz(); renderTasks(); renderNotes();
+</script>
+</body>
+</html>
