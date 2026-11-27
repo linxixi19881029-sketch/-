@@ -1,163 +1,135 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Obiettivo B2 - 全科备考台</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Obiettivo B2 - 全科资料库</title>
 <style>
-:root { --bg:#f5f5f0; --card:#fff; --pri:#1b4332; --pri-l:#e8f0ec; --txt:#1c1917; --mut:#78716c; --bdr:#e7e5e4; }
-* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,sans-serif; }
-body { background:var(--bg); color:var(--txt); line-height:1.6; max-width:720px; margin:0 auto; padding-bottom:50px; }
-.top { background:var(--card); padding:14px 16px 0; border-bottom:1px solid var(--bdr); position:sticky; top:0; z-index:10; }
-.brand { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:700; }
-.pill { background:var(--pri-l); color:var(--pri); padding:3px 10px; border-radius:20px; font-size:0.78rem; }
-.tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
-.tabs::-webkit-scrollbar { display:none; }
-.tab { padding:6px 12px; border-radius:8px; font-size:0.88rem; color:var(--mut); border:none; background:none; white-space:nowrap; font-weight:600; cursor:pointer; }
-.tab.active { background:var(--pri-l); color:var(--pri); }
-.box { padding:18px 16px; }
-.card { background:var(--card); border-radius:14px; padding:18px; margin-bottom:14px; border:1px solid var(--bdr); }
-h1 { font-size:1.35rem; margin-bottom:4px; }
-.desc { font-size:0.86rem; color:var(--mut); margin-bottom:14px; }
-.q-item { margin-bottom:16px; padding-bottom:14px; border-bottom:1px dashed var(--bdr); }
-.q-txt { font-weight:700; margin-bottom:8px; font-size:0.95rem; }
-.opt { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--bdr); border-radius:8px; margin-bottom:6px; font-size:0.9rem; cursor:pointer; }
-.opt.ok { background:#dcfce7; border-color:#22c55e; color:#14532d; font-weight:600; }
-.opt.no { background:#fee2e2; border-color:#ef4444; color:#7f1d1d; }
-.exp { margin-top:8px; padding:8px 10px; background:#f8fafc; border-left:3px solid var(--pri); font-size:0.84rem; display:none; }
-.btn { background:var(--pri); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-size:0.9rem; font-weight:600; width:100%; cursor:pointer; }
-.btn-s { background:#fff; color:var(--txt); border:1px solid var(--bdr); padding:8px 12px; border-radius:8px; font-size:0.84rem; cursor:pointer; }
-textarea, input[type="text"] { width:100%; padding:10px; border:1px solid var(--bdr); border-radius:8px; font-size:0.92rem; margin-bottom:8px; font-family:inherit; }
-.view { display:none; }
-.view.active { display:block; }
-.article { background:#fafaf9; padding:14px; border-radius:10px; border:1px solid var(--bdr); font-size:0.94rem; margin-bottom:14px; line-height:1.75; }
-.blur { filter:blur(5px); cursor:pointer; transition:0.2s; }
-.blur.show { filter:none; }
-.badge { display:inline-block; background:var(--pri-l); color:var(--pri); padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:600; margin-bottom:6px; }
+:root{--bg:#f5f5f0;--card:#fff;--pri:#1b4332;--pri-l:#e8f0ec;--acc:#b91c1c;--txt:#1c1917;--mut:#78716c;--bdr:#e7e5e4}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.6;max-width:720px;margin:0 auto;padding-bottom:50px}
+.top{background:var(--card);padding:12px 14px 0;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:10}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 11px;border-radius:8px;font-size:.86rem;color:var(--mut);border:none;background:none;white-space:nowrap;font-weight:600;cursor:pointer}
+.tab.active{background:var(--pri-l);color:var(--pri)}
+.box{padding:14px}.card{background:var(--card);border-radius:12px;padding:15px;margin-bottom:12px;border:1px solid var(--bdr)}
+h2{font-size:1.15rem;margin-bottom:10px;color:var(--pri)}
+h3{font-size:1rem;margin-bottom:6px}
+.tag{display:inline-block;background:var(--pri-l);color:var(--pri);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bdr);border-radius:8px;margin-bottom:6px;font-size:.9rem;cursor:pointer}
+.opt.ok{background:#dcfce7;border-color:#22c55e;font-weight:600}
+.opt.no{background:#fee2e2;border-color:#ef4444}
+.exp{margin-top:6px;padding:8px;background:#f8fafc;border-left:3px solid var(--pri);font-size:.84rem;display:none}
+.btn{background:var(--pri);color:#fff;border:none;padding:10px;border-radius:8px;font-size:.9rem;font-weight:600;width:100%;cursor:pointer}
+.btn-s{background:#fff;border:1px solid var(--bdr);padding:6px 11px;border-radius:8px;font-size:.82rem;cursor:pointer}
+textarea,input[type="text"]{width:100%;padding:9px;border:1px solid var(--bdr);border-radius:8px;font-size:.9rem;margin-bottom:8px}
+.view{display:none}.view.active{display:block}
+.blur{filter:blur(5px);background:#fafaf9;padding:10px;border-radius:8px;margin:8px 0;font-size:.9rem;cursor:pointer}
+.blur.show{filter:none}
+.g-rule{padding:10px;background:#fafaf9;border-left:3px solid var(--pri);border-radius:6px;margin-bottom:8px;font-size:.88rem}
+.art{background:#fafaf9;padding:12px;border-radius:8px;font-size:.92rem;line-height:1.7;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="top">
-  <div class="brand"><span>🇮🇹 Quaderno B2 全科训练台</span><span class="pill">B1 → B2</span></div>
+  <div style="display:flex;justify-content:space-between;font-weight:700"><span>🇮🇹 Obiettivo B2 备考资料库</span><span style="color:var(--pri);font-size:.8rem">CILS / CELI</span></div>
   <div class="tabs">
-    <button class="tab active" onclick="go('gram',this)">语法训练</button>
-    <button class="tab" onclick="go('read',this)">阅读训练</button>
-    <button class="tab" onclick="go('list',this)">听力训练</button>
-    <button class="tab" onclick="go('sw',this)">口语与写作</button>
-    <button class="tab" onclick="go('notes',this)">语料本</button>
+    <button class="tab active" onclick="go('g',this)">语法宝典</button>
+    <button class="tab" onclick="go('v',this)">单词与语块</button>
+    <button class="tab" onclick="go('r',this)">阅读真题</button>
+    <button class="tab" onclick="go('l',this)">听力精听</button>
+    <button class="tab" onclick="go('w',this)">作文与口语</button>
   </div>
 </div>
 
 <div class="box">
-  <!-- 1. 语法训练 -->
-  <div id="v-gram" class="view active">
-    <h1>语法训练 · B2 核心专项</h1>
-    <p class="desc">虚拟式、条件句、组合代词与高级连接词自动批改。</p>
+  <!-- 1. 语法宝典与自测 -->
+  <div id="v-g" class="view active">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;">
-        <span>本周语法小测</span><span id="gScore" style="color:var(--pri);"></span>
-      </div>
-      <div id="gList"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="btn" onclick="checkQuiz('g')">提交语法答案</button>
-        <button class="btn-s" onclick="renderQuiz('g')">重做</button>
-      </div>
+      <h2>📘 B2 核心语法公式速记</h2>
+      <div class="g-rule"><strong>1. 虚拟式 (Congiuntivo) 必触发连接词：</strong><br>Sebbene / Nonostante / Malgrado (尽管), Affinché / Perché (以便), Purché / A patto che (只要), Prima che (在…之前), Senza che (没有…), Qualora (万一)。</div>
+      <div class="g-rule"><strong>2. 假设句 (Periodo Ipotetico) 三大句型：</strong><br>• 现实：Se + 直陈式, 直陈式 (Se piove, resto a casa)<br>• 可能：Se + 虚拟式未完成时, 条件式现在时 (Se avessi tempo, verrei)<br>• 不可实现：Se + 虚拟式愈过去时, 条件式过去时 (Se l'avessi saputo, non sarei andato)</div>
+      <div class="g-rule"><strong>3. 组合代词 + 近过去时：</strong><br>直接宾语代词 (lo, la, li, le) 提前时，过去分词必须性数配合：<br><em>Hai comprato le mele? Sì, <strong>le</strong> ho comprat<strong>e</strong>.</em></div>
+      <div class="g-rule"><strong>4. 被动语态进阶 (Essere vs Venire)：</strong><br>强调动作进行（非状态）时，用 <strong>venire</strong> 代替 essere（仅限简单时态）：<br><em>La legge <strong>viene approvata</strong> oggi.</em> (法律今天被通过)</div>
+    </div>
+    <div class="card">
+      <h2>✍️ 语法专项自测 <span id="gSc" style="color:var(--pri);font-size:.9rem"></span></h2>
+      <div id="gBox"></div>
+      <button class="btn" onclick="chk('g')">提交批改并看解析</button>
     </div>
   </div>
 
-  <!-- 2. 阅读训练 -->
-  <div id="v-read" class="view">
-    <h1>阅读理解 · 社会文化短文</h1>
-    <p class="desc">模拟 CILS/CELI B2 阅读真题，长按段落可调出朗读。</p>
+  <!-- 2. 单词与语块 -->
+  <div id="v-v" class="view">
     <div class="card">
-      <span class="badge">Lettura B2 · Il lavoro agile in Italia</span>
-      <div class="article" id="rText">
-        Negli ultimi anni, lo smart working ha trasformato profondamente le abitudini dei lavoratori italiani. Sebbene molte aziende inizialmente temessero un calo della produttività, i dati dimostrano che, qualora vi sia una buona organizzazione, il lavoro da remoto aumenta la soddisfazione personale e riduce l'inquinamento urbano. Tuttavia, gli esperti avvertono che è fondamentale mantenere un equilibrio tra vita privata e professionale, affinché il diritto alla disconnessione non venga violato.
-      </div>
-      <div id="rList"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <button class="btn" onclick="checkQuiz('r')">提交阅读答案</button>
-        <button class="btn-s" onclick="speak(document.getElementById('rText').innerText)">🔊 朗读全文</button>
-      </div>
+      <h2>➕ 添加我的新单词/语块</h2>
+      <input type="text" id="n1" placeholder="意大利语词组/连接词 (例: Mettere in discussione)">
+      <input type="text" id="n2" placeholder="中文释义 & 例句">
+      <button class="btn" onclick="addN()">保存到词库</button>
+    </div>
+    <div class="card"><h2>📚 内置 B2 高频词汇与语块 (点击🔊发音)</h2><div id="nBox"></div></div>
+  </div>
+
+  <!-- 3. 阅读真题 -->
+  <div id="v-r" class="view">
+    <div class="card">
+      <span class="tag">Testo 1 · 社会现象</span>
+      <h2>La "fuga di cervelli" in Italia</h2>
+      <div class="art" id="r1">Negli ultimi dieci anni, migliaia di giovani laureati italiani hanno deciso di trasferirsi all'estero in cerca di migliori opportunità lavorative. Sebbene l'Italia offra un'ottima formazione universitaria, la precarietà dei contratti e gli stipendi spesso inadeguati spingono molti talenti verso Paesi come la Germania, il Regno Unito o la Svizzera. Affinché questo fenomeno rallenti, gli economisti sostengono che sia indispensabile investire maggiormente nella ricerca e valorizzare il merito.</div>
+      <button class="btn-s" style="margin-bottom:10px" onclick="spk(document.getElementById('r1').innerText)">🔊 朗读文章 1</button>
+      <div id="rBox"></div>
+      <button class="btn" onclick="chk('r')">提交阅读答案</button>
     </div>
   </div>
 
-  <!-- 3. 听力训练 -->
-  <div id="v-list" class="view">
-    <h1>听力精听 · 盲听理解训练</h1>
-    <p class="desc">调用 iOS 意大利语原声播报，先盲听做题，再点击原文核对。</p>
+  <!-- 4. 听力精听 -->
+  <div id="v-l" class="view">
     <div class="card">
-      <span class="badge">Ascolto B2 · 通知与新闻播报</span>
-      <div style="display:flex;gap:8px;margin:10px 0 14px;">
-        <button class="btn" onclick="speak(listenScript, 0.92)">▶️ 正常语速播放</button>
-        <button class="btn-s" style="white-space:nowrap;" onclick="speak(listenScript, 0.72)">🐢 0.75x 慢速</button>
+      <span class="tag">Ascolto 1 · 交通广播</span>
+      <h2>Stazione di Milano Centrale</h2>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button class="btn" onclick="spk(l1,.92)">▶️ 正常语速</button>
+        <button class="btn-s" onclick="spk(l1,.72)">🐢 0.75x 慢速</button>
       </div>
-      <div style="margin-bottom:14px;">
-        <div style="font-size:0.82rem;color:var(--mut);margin-bottom:4px;">👇 点击下方模糊区域可偷看/核对听力原文：</div>
-        <div class="article blur" id="lScript" onclick="this.classList.toggle('show')"></div>
-      </div>
-      <div id="lList"></div>
-      <button class="btn" style="margin-top:10px;" onclick="checkQuiz('l')">提交听力答案</button>
+      <div style="font-size:.8rem;color:var(--mut)">👇 点击模糊框偷看/核对原文：</div>
+      <div class="blur" id="lScr1" onclick="this.classList.toggle('show')"></div>
+      <div id="lBox"></div>
+      <button class="btn" onclick="chk('l')">提交听力答案</button>
     </div>
   </div>
 
-  <!-- 4. 口语与写作训练 -->
-  <div id="v-sw" class="view">
-    <h1>口语与写作 · 输出实战</h1>
-    <p class="desc">B2 真实考题模拟，计时练笔并对照高分连接词自查。</p>
+  <!-- 5. 作文与口语 -->
+  <div id="v-w" class="view">
     <div class="card">
-      <span class="badge">Produzione Scritta (120-150 词)</span>
-      <div class="q-txt" style="margin-top:6px;">题目：Il turismo di massa nelle città d'arte italiane: vantaggi e svantaggi. Esprimi la tua opinione.</div>
-      <div style="font-size:0.82rem;color:var(--mut);margin-bottom:8px;">💡 推荐高分句型：Da un lato... dall'altro lato / Nonostante ciò / È opportuno che (+ congiuntivo)</div>
-      <textarea id="wArea" rows="6" placeholder="在这里写下你的意大利语作文（自动保存）..." oninput="countWords()"></textarea>
-      <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--mut);margin-bottom:14px;">
-        <span id="wCount">当前字数：0 词 (目标: 120-150 词)</span>
-        <span style="color:var(--pri);cursor:pointer;" onclick="speak(document.getElementById('wArea').value)">🔊 朗读检查语感</span>
-      </div>
+      <span class="tag">Produzione Scritta · 议论文</span>
+      <h2>作文题：Il turismo di massa nelle città d'arte</h2>
+      <p style="font-size:.86rem;color:var(--mut);margin-bottom:8px">要求：阐述大众旅游对意大利艺术城市（如威尼斯、佛罗伦萨）的利弊并给出建议（120-150词）。</p>
+      <div class="g-rule"><strong>高分骨架：</strong><br>开头：<em>Al giorno d'oggi, il fenomeno del turismo di massa...</em><br>正反：<em>Da un lato porta benefici economici, dall'altro lato...</em><br>结尾：<em>In conclusione, ritengo che sia necessario che (+ congiuntivo)...</em></div>
+      <div style="font-size:.82rem;color:var(--pri);font-weight:700;margin-top:8px">👇 点击下方模糊区域查看满分范文（可朗读）：</div>
+      <div class="blur" id="essayModel" onclick="this.classList.toggle('show')">Al giorno d'oggi, il turismo di massa rappresenta una grande risorsa economica per le città d'arte italiane come Venezia e Firenze. Da un lato, l'arrivo dei visitatori crea posti di lavoro e sostiene le attività commerciali locali. Dall'altro lato, però, un afflusso eccessivo danneggia l'ambiente e rende difficile la vita quotidiana dei residenti, a causa dell'aumento dei prezzi degli affitti. Pertanto, ritengo che sia fondamentale che le amministrazioni comunali introducano misure per regolare i flussi turistici, affinché si possa proteggere il patrimonio culturale senza rinunciare all'ospitalità.</div>
+      <button class="btn-s" style="margin-bottom:10px" onclick="spk(document.getElementById('essayModel').innerText)">🔊 朗读满分范文</button>
+      <textarea id="wIn" rows="5" placeholder="在这里仿写你的作文..." oninput="cnt()"></textarea>
+      <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut)"><span id="wCnt">0 词</span><span style="color:var(--pri);cursor:pointer" onclick="spk(document.getElementById('wIn').value)">🔊朗读我的作文</span></div>
     </div>
-    <div class="card">
-      <span class="badge">Produzione Orale · 口语独白 2 分钟</span>
-      <div class="q-txt" style="margin-top:6px;">话题：Preferisci vivere in una grande metropoli o in un piccolo borgo? Perché?</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
-        <span id="timerDisplay" style="font-size:1.3rem;font-weight:700;color:var(--pri);">02:00</span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-s" onclick="startTimer()">⏱️ 开始 2 分钟计时</button>
-          <button class="btn-s" onclick="resetTimer()">重置</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. B2 语料本 -->
-  <div id="v-notes" class="view">
-    <h1>B2 随身语料本</h1>
-    <p class="desc">随时记录阅读、听力中遇到的地道表达与高级连接词。</p>
-    <div class="card">
-      <input type="text" id="nIt" placeholder="意大利语词组/句型 (例: Qualora + congiuntivo)">
-      <input type="text" id="nZh" placeholder="中文释义 & 语法说明">
-      <button class="btn" onclick="addNote()">添加到语料本</button>
-    </div>
-    <div id="nList"></div>
   </div>
 </div>
 
 <script>
-const listenScript = "Attenzione, passeggeri in partenza per Milano Centrale: il treno Frecciarossa delle ore 14:30 subirà un ritardo di circa venti minuti a causa di un guasto tecnico lungo la linea. Ci scusiamo per il disagio e vi invitiamo a consultare i monitor per ulteriori aggiornamenti.";
-
-const db = {
-  g: [
-    { q:"1. Se domani ____ tempo, ti chiamerei per un caffè.", opts:["avessi","avrei","ho"], ans:0, exp:"第二类假设句：Se + 虚拟式未完成时 (avessi)，主句用条件式 (chiamerei)。" },
-    { q:"2. Quanti biglietti hai preso? ____ ho presi tre.", opts:["Ci","Ne","Li"], ans:1, exp:"表示数量的一部分用 Ne，过去分词需与 biglietti 保持阳性复数一致 (presi)。" },
-    { q:"3. Nonostante ____ stanca, Giulia è uscita con noi.", opts:["era","fosse","sia"], ans:1, exp:"Nonostante 后接虚拟式；主句为过去时，同时发生用虚拟式未完成时 (fosse)。" }
+const l1="Attenzione, viaggiatori in partenza con il treno Frecciarossa 9624 per Roma Termini delle ore 15:10: si informa che il treno partirà dal binario 12 anziché dal binario 8. Ci scusiamo per il disagio.";
+const db={
+  g:[
+    {q:"1. Ti presto la macchina a patto che tu ____ piano.",o:["guidi","guidassi","guiderai"],a:0,e:"a patto che（只要）后必接虚拟式，主句为现在时，从句用虚拟式现在时 guidi。"},
+    {q:"2. Se ieri ____ il treno, non sarei arrivato in ritardo.",o:["avessi preso","prendessi","avrei preso"],a:0,e:"第三类假设句（对过去的遗憾）：Se + 虚拟式愈过去时 (avessi preso)，主句用条件式过去时。"},
+    {q:"3. Hai visto le mie chiavi? No, non ____ ho viste.",o:["le","li","ne"],a:0,e:"le chiavi 为阴性复数，直接宾语代词用 le，过去分词配合为 viste。"},
+    {q:"4. Nonostante ____ molto freddo, siamo usciti a fare una passeggiata.",o:["facesse","faceva","faccia"],a:0,e:"Nonostante 后接虚拟式，主句为过去时，表示同时状态用虚拟式未完成时 facesse。"}
   ],
-  r: [
-    { q:"1. Secondo il testo, qual è un effetto positivo dello smart working?", opts:["Riduce l'inquinamento urbano","Elimina completamente lo stress","Aumenta le ore di lavoro"], ans:0, exp:"文中明确提到：il lavoro da remoto aumenta la soddisfazione personale e riduce l'inquinamento urbano（减少城市污染）。" },
-    { q:"2. Cosa raccomandano gli esperti?", opts:["Lavorare solo da casa","Rispettare il diritto alla disconnessione","Cambiare azienda ogni anno"], ans:1, exp:"最后一句指出：affinché il diritto alla disconnessione non venga violato（确保下线休息权不被侵犯）。" }
+  r:[
+    {q:"1. Perché molti giovani italiani vanno all'estero?",o:["Per la precarietà lavorativa e gli stipendi bassi","Perché le università italiane sono scarse","Perché non vogliono studiare"],a:0,e:"文中提到：la precarietà dei contratti e gli stipendi spesso inadeguati（合同不稳定和薪水不足）。"},
+    {q:"2. Cosa bisogna fare secondo gli economisti?",o:["Chiudere le frontiere","Investire nella ricerca e nel merito","Ridurre le tasse sul turismo"],a:1,e:"最后一句：investire maggiormente nella ricerca e valorizzare il merito（加大科研投入并重视人才价值）。"}
   ],
-  l: [
-    { q:"1. Perché il treno per Milano è in ritardo?", opts:["Per maltempo","Per un guasto tecnico","Per uno sciopero"], ans:1, exp:"音频中提到：a causa di un guasto tecnico lungo la linea（由于线路沿途的技术故障）。" },
-    { q:"2. Di quanti minuti sarà il ritardo?", opts:["10 minuti","20 minuti","30 minuti"], ans:1, exp:"音频中提到：un ritardo di circa venti minuti（大约20分钟的延误）。" }
+  l:[
+    {q:"1. Da quale binario partirà il treno per Roma?",o:["Binario 8","Binario 12","Binario 15"],a:1,e:"原文：partirà dal binario 12 anziché dal binario 8（将从12站台而非8站台发车）。"}
   ]
 };
-
-let notes = JSON.parse(localStorage.getItem('b2_n_v3')) || [
+let ns=JSON.parse(localStorage.getItem('b2_v4'))||[
+  {i:"Dare per scontato",z:"把…视为理所当然 | Non dare per scontato il suo aiuto."},
