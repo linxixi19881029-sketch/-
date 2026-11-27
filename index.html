@@ -1,45 +1,49 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Obiettivo B2 - 每日打卡训练台</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obiettivo B2</title>
 <style>
-:root{--bg:#f5f5f0;--card:#fff;--pri:#1b4332;--pri-l:#e8f0ec;--txt:#1c1917;--mut:#78716c;--bdr:#e7e5e4}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
-body{background:var(--bg);color:var(--txt);line-height:1.55;max-width:720px;margin:0 auto;padding-bottom:40px}
-.top{background:var(--card);padding:12px 14px 0;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:10}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{padding:6px 11px;border-radius:8px;font-size:.86rem;color:var(--mut);border:none;background:none;white-space:nowrap;font-weight:600;cursor:pointer}
-.tab.active{background:var(--pri-l);color:var(--pri)}
-.box{padding:14px}.card{background:var(--card);border-radius:12px;padding:15px;margin-bottom:12px;border:1px solid var(--bdr)}
-h2{font-size:1.12rem;margin-bottom:10px;color:var(--pri)}
-.tag{display:inline-block;background:var(--pri-l);color:var(--pri);padding:2px 8px;border-radius:6px;font-size:.75rem;font-weight:700;margin-bottom:6px}
-.opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bdr);border-radius:8px;margin-bottom:6px;font-size:.9rem;cursor:pointer}
-.opt.ok{background:#dcfce7;border-color:#22c55e;font-weight:600}
-.opt.no{background:#fee2e2;border-color:#ef4444}
-.exp{margin-top:6px;padding:8px;background:#f8fafc;border-left:3px solid var(--pri);font-size:.84rem;display:none}
-.btn{background:var(--pri);color:#fff;border:none;padding:10px;border-radius:8px;font-size:.9rem;font-weight:600;width:100%;cursor:pointer}
-.btn-s{background:#fff;border:1px solid var(--bdr);padding:5px 10px;border-radius:8px;font-size:.8rem;cursor:pointer}
-.btn-ok{background:var(--pri-l);color:var(--pri);border:none;padding:5px 10px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer}
-textarea,input[type="text"]{width:100%;padding:9px;border:1px solid var(--bdr);border-radius:8px;font-size:.9rem;margin-bottom:8px}
-.view{display:none}.view.active{display:block}
-.blur{filter:blur(5px);background:#fafaf9;padding:10px;border-radius:8px;margin:8px 0;font-size:.9rem;cursor:pointer}
-.blur.show{filter:none}
-.rule{padding:9px;background:#fafaf9;border-left:3px solid var(--pri);border-radius:6px;margin-bottom:8px;font-size:.86rem}
-.pbar{height:8px;background:#e7e5e4;border-radius:99px;overflow:hidden;margin:8px 0}
-.pfill{height:100%;background:var(--pri);transition:.3s}
-.word-done{opacity:.55}
+:root {
+  --bg: #f5f5f0; --card: #fff; --pri: #1b4332;
+  --pri-l: #e8f0ec; --txt: #1c1917; --mut: #78716c; --bdr: #e7e5e4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--txt); line-height: 1.5; max-width: 700px; margin: 0 auto; padding-bottom: 40px; }
+.top { background: var(--card); padding: 12px 14px 0; border-bottom: 1px solid var(--bdr); position: sticky; top: 0; z-index: 10; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; }
+.tab { padding: 6px 12px; border-radius: 8px; font-size: .88rem; color: var(--mut); border: none; background: none; white-space: nowrap; font-weight: 600; cursor: pointer; }
+.tab.active { background: var(--pri-l); color: var(--pri); }
+.box { padding: 14px; }
+.card { background: var(--card); border-radius: 12px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--bdr); }
+h2 { font-size: 1.12rem; margin-bottom: 10px; color: var(--pri); }
+.opt { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--bdr); border-radius: 8px; margin-bottom: 6px; font-size: .9rem; cursor: pointer; }
+.opt.ok { background: #dcfce7; border-color: #22c55e; font-weight: 600; }
+.opt.no { background: #fee2e2; border-color: #ef4444; }
+.exp { margin-top: 6px; padding: 8px; background: #f8fafc; border-left: 3px solid var(--pri); font-size: .84rem; display: none; }
+.btn { background: var(--pri); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: .9rem; font-weight: 600; width: 100%; cursor: pointer; }
+.btn-s { background: #fff; border: 1px solid var(--bdr); padding: 5px 10px; border-radius: 8px; font-size: .8rem; cursor: pointer; }
+.btn-ok { background: var(--pri-l); color: var(--pri); border: none; padding: 5px 10px; border-radius: 8px; font-size: .8rem; font-weight: 700; cursor: pointer; }
+textarea, input[type="text"] { width: 100%; padding: 9px; border: 1px solid var(--bdr); border-radius: 8px; font-size: .9rem; margin-bottom: 8px; }
+.view { display: none; }
+.view.active { display: block; }
+.blur { filter: blur(5px); background: #fafaf9; padding: 10px; border-radius: 8px; margin: 8px 0; font-size: .9rem; }
+.blur.show { filter: none; }
+.rule { padding: 9px; background: #fafaf9; border-left: 3px solid var(--pri); border-radius: 6px; margin-bottom: 8px; font-size: .86rem; }
+.pbar { height: 8px; background: #e7e5e4; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+.pfill { height: 100%; background: var(--pri); transition: .3s; }
+.done { opacity: .5; }
 </style>
 </head>
 <body>
 <div class="top">
   <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700">
     <span>🇮🇹 Obiettivo B2 打卡台</span>
-    <span id="streakBadge" style="background:var(--pri-l);color:var(--pri);padding:2px 9px;border-radius:12px;font-size:.78rem">今日已掌握 0/10 词</span>
+    <span id="badge" style="background:var(--pri-l);color:var(--pri);padding:2px 9px;border-radius:12px;font-size:.78rem">已掌握 0/10 词</span>
   </div>
   <div class="tabs">
-    <button class="tab active" onclick="go('v',this)">每日背词打卡</button>
+    <button class="tab active" onclick="go('v',this)">每日背词</button>
     <button class="tab" onclick="go('g',this)">语法宝典</button>
     <button class="tab" onclick="go('r',this)">阅读真题</button>
     <button class="tab" onclick="go('l',this)">听力精听</button>
@@ -48,91 +52,102 @@ textarea,input[type="text"]{width:100%;padding:9px;border:1px solid var(--bdr);b
 </div>
 
 <div class="box">
-  <!-- 1. 每日背词打卡 (默认首页) -->
   <div id="v-v" class="view active">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2 style="margin:0">🔥 今日背词打卡进度</h2>
-        <button class="btn-s" onclick="resetToday()">重置今日</button>
+        <h2 style="margin:0">🔥 今日背词进度</h2>
+        <button class="btn-s" onclick="rst()">重置今日</button>
       </div>
       <div class="pbar"><div class="pfill" id="pFill" style="width:0%"></div></div>
-      <div style="font-size:.82rem;color:var(--mut)" id="pText">点击词条右侧的“✅ 掌握”完成今日 10 词打卡任务</div>
+      <div style="font-size:.82rem;color:var(--mut)" id="pTxt">每天掌握 10 个 B2 词汇即可完成打卡</div>
     </div>
     <div class="card">
-      <h2>➕ 补充我的专属生词</h2>
-      <input type="text" id="n1" placeholder="意大利语单词/语块 (例: Tenere presente)">
-      <input type="text" id="n2" placeholder="中文释义 & 地道例句">
-      <button class="btn" onclick="addN()">保存到打卡词库</button>
+      <h2>➕ 添加新词</h2>
+      <input type="text" id="n1" placeholder="意大利语单词/语块">
+      <input type="text" id="n2" placeholder="中文释义 & 例句">
+      <button class="btn" onclick="addN()">保存到词库</button>
     </div>
     <div class="card">
-      <h2>📚 B2 高频核心词汇与语块 (内置 30 组)</h2>
+      <h2>📚 B2 高频词汇与语块</h2>
       <div id="nBox"></div>
     </div>
   </div>
 
-  <!-- 2. 语法宝典与自测 -->
   <div id="v-g" class="view">
-    <div class="card"><h2>📘 B2 核心语法公式速记</h2>
-      <div class="rule"><strong>1. 虚拟式必触发词：</strong>Sebbene, Nonostante, Malgrado (尽管), Affinché (以便), Purché, A patto che (只要), Prima che (在…之前), Qualora (万一)。</div>
-      <div class="rule"><strong>2. 假设句三句型：</strong><br>• 现实：Se + 直陈式, 直陈式<br>• 可能：Se + 虚拟式未完成时, 条件式现在时 (Se avessi tempo, verrei)<br>• 不可实现：Se + 虚拟式愈过去时, 条件式过去时</div>
-      <div class="rule"><strong>3. 组合代词配合：</strong>直接宾语代词 (lo, la, li, le) 提前时，过去分词必须性数一致 (Le ho comprate)。</div>
+    <div class="card"><h2>📘 B2 核心语法速记</h2>
+      <div class="rule"><strong>1. 虚拟式触发词：</strong>Sebbene, Nonostante (尽管), Affinché (以便), Purché, A patto che (只要), Prima che (在…之前), Qualora (万一)。</div>
+      <div class="rule"><strong>2. 假设句三句型：</strong><br>• 现实：Se + 直陈式, 直陈式<br>• 可能：Se + 虚拟式未完成时, 条件式现在时<br>• 不可实现：Se + 虚拟式愈过去时, 条件式过去时</div>
+      <div class="rule"><strong>3. 直接宾语代词配合：</strong>lo, la, li, le 提前时，过去分词必须性数配合 (Le ho comprate)。</div>
     </div>
-    <div class="card"><h2>✍️ 语法自测 <span id="gSc" style="font-size:.9rem"></span></h2><div id="gBox"></div><button class="btn" onclick="chk('g')">提交批改并看解析</button></div>
+    <div class="card"><h2>✍️ 语法自测 <span id="gSc" style="font-size:.9rem"></span></h2><div id="gBox"></div><button class="btn" onclick="chk('g')">提交解析</button></div>
   </div>
 
-  <!-- 3. 阅读真题 -->
   <div id="v-r" class="view">
-    <div class="card"><span class="tag">Testo B2 · 社会热点</span><h2>La fuga di cervelli in Italia</h2>
-      <p id="r1" style="background:#fafaf9;padding:10px;border-radius:8px;font-size:.9rem;margin-bottom:10px">Negli ultimi anni, migliaia di giovani laureati italiani hanno deciso di trasferirsi all'estero in cerca di migliori opportunità lavorative. Sebbene l'Italia offra un'ottima formazione universitaria, la precarietà dei contratti spinge molti talenti verso Paesi come la Germania o la Svizzera. Affinché questo fenomeno rallenti, è indispensabile investire nella ricerca.</p>
+    <div class="card"><h2>📖 阅读：La fuga di cervelli</h2>
+      <p id="r1" style="background:#fafaf9;padding:10px;border-radius:8px;font-size:.9rem;margin-bottom:10px">Negli ultimi anni, migliaia di giovani laureati italiani hanno deciso di trasferirsi all'estero per cercare lavoro. Sebbene l'Italia offra un'ottima formazione universitaria, la precarietà dei contratti spinge molti talenti verso altri Paesi. Affinché questo fenomeno rallenti, è indispensabile investire nella ricerca.</p>
       <button class="btn-s" style="margin-bottom:10px" onclick="spk(document.getElementById('r1').innerText)">🔊 朗读全文</button>
-      <div id="rBox"></div><button class="btn" onclick="chk('r')">提交阅读答案</button>
+      <div id="rBox"></div><button class="btn" onclick="chk('r')">提交答案</button>
     </div>
   </div>
 
-  <!-- 4. 听力精听 -->
   <div id="v-l" class="view">
-    <div class="card"><span class="tag">Ascolto B2 · 车站广播</span><h2>Stazione di Milano Centrale</h2>
+    <div class="card"><h2>🎧 听力：Stazione di Milano</h2>
       <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn" onclick="spk(l1,.92)">▶️ 正常播报</button><button class="btn-s" onclick="spk(l1,.72)">🐢 慢速</button></div>
-      <div style="font-size:.8rem;color:var(--mut)">👇 点击模糊框核对原文：</div>
       <div class="blur" id="lScr" onclick="this.classList.toggle('show')"></div>
-      <div id="lBox"></div><button class="btn" onclick="chk('l')">提交听力答案</button>
+      <div id="lBox"></div><button class="btn" onclick="chk('l')">提交答案</button>
     </div>
   </div>
 
-  <!-- 5. 作文与口语 -->
   <div id="v-w" class="view">
-    <div class="card"><span class="tag">Produzione Scritta</span><h2>作文：Il turismo di massa nelle città d'arte</h2>
+    <div class="card"><h2>✍️ 作文：Il turismo di massa</h2>
       <div class="rule"><strong>高分骨架：</strong>Da un lato... dall'altro lato... / Pertanto, ritengo che sia fondamentale che (+ congiuntivo)...</div>
-      <div style="font-size:.82rem;color:var(--pri);font-weight:700">👇 点击模糊框查看130词满分范文：</div>
-      <div class="blur" id="em" onclick="this.classList.toggle('show')">Al giorno d'oggi, il turismo di massa rappresenta una grande risorsa economica per le città d'arte italiane come Venezia e Firenze. Da un lato, l'arrivo dei visitatori crea posti di lavoro e sostiene le attività commerciali locali. Dall'altro lato, però, un afflusso eccessivo danneggia l'ambiente e rende difficile la vita dei residenti. Pertanto, ritengo che sia fondamentale che le amministrazioni introducano misure per regolare i flussi turistici, affinché si possa proteggere il patrimonio culturale.</div>
+      <div class="blur" id="em" onclick="this.classList.toggle('show')">Al giorno d'oggi, il turismo di massa porta benefici economici alle città d'arte italiane. Da un lato crea posti di lavoro, dall'altro lato rende difficile la vita dei residenti. Pertanto, ritengo che sia fondamentale regolare i flussi turistici, affinché si protegga il patrimonio culturale.</div>
       <button class="btn-s" style="margin-bottom:8px" onclick="spk(document.getElementById('em').innerText)">🔊 朗读范文</button>
-      <textarea id="wIn" rows="4" placeholder="在这里仿写你的作文..." oninput="cnt()"></textarea>
-      <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut)"><span id="wCnt">0 词</span><span style="color:var(--pri);cursor:pointer" onclick="spk(document.getElementById('wIn').value)">🔊朗读我的作文</span></div>
+      <textarea id="wIn" rows="4" placeholder="在这里写下你的作文..." oninput="cnt()"></textarea>
+      <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut)"><span id="wCnt">0 词</span><span style="color:var(--pri)" onclick="spk(document.getElementById('wIn').value)">🔊朗读我的作文</span></div>
     </div>
   </div>
 </div>
 
 <script>
-const l1="Attenzione, viaggiatori per Roma Termini delle ore 15:10: si informa che il treno partirà dal binario 12 anziché dal binario 8. Ci scusiamo per il disagio.";
-const db={
-  g:[
-    {q:"1. Ti presto la macchina a patto che tu ____ piano.",o:["guidi","guidassi","guiderai"],a:0,e:"a patto che（只要）后必接虚拟式，主句为现在时，用虚拟式现在时 guidi。"},
-    {q:"2. Se ieri ____ il treno, non sarei arrivato in ritardo.",o:["avessi preso","prendessi","avrei preso"],a:0,e:"第三类假设句：Se + 虚拟式愈过去时 (avessi preso)，主句用条件式过去时。"},
-    {q:"3. Hai visto le mie chiavi? No, non ____ ho viste.",o:["le","li","ne"],a:0,e:"le chiavi 为阴性复数，直接宾语代词用 le，过去分词配合为 viste。"},
-    {q:"4. Nonostante ____ freddo, siamo usciti.",o:["facesse","faceva","faccia"],a:0,e:"Nonostante 后接虚拟式，主句为过去时，同时状态用未完成时 facesse。"}
+const l1 = "Attenzione, viaggiatori per Roma Termini: il treno partirà dal binario 12 anziché dal binario 8.";
+const db = {
+  g: [
+    { q: "1. Ti presto la macchina a patto che tu ____ piano.", o: ["guidi", "guidassi", "guiderai"], a: 0, e: "a patto che 后接虚拟式现在时 guidi。" },
+    { q: "2. Se ieri ____ il treno, non sarei arrivato in ritardo.", o: ["avessi preso", "prendessi", "avrei preso"], a: 0, e: "第三类假设句：Se + 虚拟式愈过去时 (avessi preso)。" },
+    { q: "3. Hai visto le chiavi? No, non ____ ho viste.", o: ["le", "li", "ne"], a: 0, e: "le chiavi 为阴性复数，用代词 le，分词配合为 viste。" },
+    { q: "4. Nonostante ____ freddo, siamo usciti.", o: ["facesse", "faceva", "faccia"], a: 0, e: "Nonostante 后接虚拟式未完成时 facesse。" }
   ],
-  r:[
-    {q:"1. Perché molti giovani vanno all'estero?",o:["Per la precarietà lavorativa","Perché le università sono scarse","Per imparare le lingue"],a:0,e:"文中提到：la precarietà dei contratti（合同不稳定）。"},
-    {q:"2. Cosa bisogna fare secondo il testo?",o:["Chiudere le frontiere","Investire nella ricerca","Ridurre le tasse"],a:1,e:"最后一句：è indispensabile investire nella ricerca（必须投资科研）。"}
+  r: [
+    { q: "1. Perché molti giovani vanno all'estero?", o: ["Per la precarietà lavorativa", "Per studiare", "Per turismo"], a: 0, e: "文中提到：la precarietà dei contratti（合同不稳定）。" },
+    { q: "2. Cosa bisogna fare secondo il testo?", o: ["Chiudere le frontiere", "Investire nella ricerca", "Ridurre le tasse"], a: 1, e: "文中提到：investire nella ricerca（投资科研）。" }
   ],
-  l:[{q:"1. Da quale binario partirà il treno?",o:["Binario 8","Binario 12","Binario 15"],a:1,e:"原文：partirà dal binario 12 anziché dal binario 8。"}]
+  l: [
+    { q: "1. Da quale binario partirà il treno?", o: ["Binario 8", "Binario 12", "Binario 15"], a: 1, e: "原文：partirà dal binario 12。" }
+  ]
 };
-const initVocab=[
-  {i:"Dare per scontato",z:"把…视为理所当然 | Non dare per scontato il suo aiuto.",d:false},
-  {i:"Mettere in discussione",z:"质疑，对…提出异议 | Nessuno mette in discussione il tuo impegno.",d:false},
-  {i:"Tenere conto di",z:"考虑到… | Bisogna tenere conto delle esigenze di tutti.",d:false},
-  {i:"A prescindere da",z:"不管，撇开…不谈 | A prescindere dal prezzo, è ottimo.",d:false},
-  {i:"Pur di + infinito",z:"为了…（不惜代价） | Pur di vincere, farebbe tutto.",d:false},
-  {i:"Anziché + infinito",z:"而不是… | Anziché lamentarti, cerca una soluzione.",d:false},
-  {i:"Rendersi conto di",z:"意识到… | Mi sono reso conto troppo tardi.",d:false},
-  {i:"Essere in grado di",z:"有能力做某事 | È in grado di gestire il problema.",d:false},
+
+const words = [
+  "Dare per scontato|把…视为理所当然 | Non dare per scontato il suo aiuto.",
+  "Mettere in discussione|质疑，提出异议 | Nessuno mette in discussione il tuo impegno.",
+  "Tenere conto di|考虑到… | Bisogna tenere conto delle esigenze di tutti.",
+  "A prescindere da|不管，撇开…不谈 | A prescindere dal prezzo, è ottimo.",
+  "Pur di + infinito|为了…（不惜代价） | Pur di vincere, farebbe tutto.",
+  "Anziché + infinito|而不是… | Anziché lamentarti, cerca una soluzione.",
+  "Rendersi conto di|意识到… | Mi sono reso conto troppo tardi.",
+  "Essere in grado di|有能力做某事 | È in grado di gestire il problema.",
+  "Avere a che fare con|与…打交道/有关 | Non voglio avere a che fare con lui.",
+  "Venire incontro a|满足（需求），体谅 | L'azienda viene incontro ai lavoratori.",
+  "Sostenere (v.)|支持；主张；参加考试 | Ho sostenuto l'esame B2 ieri.",
+  "Svolgere (v.)|开展，进行，履行 | Svolge un ruolo fondamentale.",
+  "Raggiungere (v.)|达到，实现，抵达 | Abbiamo raggiunto un accordo.",
+  "Affrontare (v.)|面对，解决，探讨 | Dobbiamo affrontare la realtà.",
+  "Coinvolgere (v.)|使卷入，使参与 | Il progetto coinvolge molti giovani.",
+  "Approfondire (v.)|深入研究/探讨 | Vorrei approfondire questo tema.",
+  "Sottolineare (v.)|强调，指出 | Vorrei sottolineare questo punto.",
+  "La precarietà (n.f.)|不稳定性 | La precarietà lavorativa preoccupa i giovani.",
+  "Lo sviluppo (n.m.)|发展 | Lo sviluppo sostenibile è una priorità.",
+  "La consapevolezza (n.f.)|意识，觉悟 | C'è maggiore consapevolezza ambientale.",
+  "Qualora (+ cong.)|万一，如果（正式） | Qualora avessi dubbi, chiamami.",
+  "Affinché (+ cong.)|以便，为了 | Te lo dico affinché tu lo sappia.",
+  "Sebbene / Nonostante|尽管（后接虚拟式） | Sebbene piova, esco lo stesso.",
